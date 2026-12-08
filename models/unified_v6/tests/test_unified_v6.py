@@ -11,6 +11,8 @@ class TestUnifiedV6(unittest.TestCase):
   t=BeamTarget();a=yield_per_incident_ion(1,t,ScreeningMixture(0,0),steps=1000);b=yield_per_incident_ion(1,t,ScreeningMixture(1.2,0),steps=1000);self.assertAlmostEqual(a,b,delta=max(1e-30,abs(a)*1e-12))
  def test_v5_screening_mixture(self):
   a=yield_per_incident_ion(1,BeamTarget(),ScreeningMixture(0,0),steps=1000);b=yield_per_incident_ion(1,BeamTarget(),ScreeningMixture(.9,.01),steps=1000);self.assertTrue(math.isfinite(b));self.assertGreater(b,a)
+ def test_v5_simpson_convergence(self):
+  a=yield_per_incident_ion(1,BeamTarget(),ScreeningMixture(.9,.01),steps=1000);b=yield_per_incident_ion(1,BeamTarget(),ScreeningMixture(.9,.01),steps=4000);self.assertLess(abs(a-b)/b,1e-9)
  def test_v3_reproduction(self):
   a=simulate_v3(True);self.assertAlmostEqual(a['peak_time_s'],79.59,places=2);self.assertAlmostEqual(a['peak_power_W_cm3'],.2340360511,places=8);self.assertAlmostEqual(a['integrated_energy_J_m3'],208510.5149,places=2)
  def test_v4_domain(self):
