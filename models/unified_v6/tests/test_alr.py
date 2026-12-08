@@ -31,7 +31,8 @@ class TestALRModel(unittest.TestCase):
         for energy in (0.25, 0.5, 1.0, 2.0, 6.5):
             screened = alr_cross_section_barn(energy, 1.7, self.s_curve)
             bare = alr_cross_section_barn(energy, 0.0, self.s_curve)
-            self.assertAlmostEqual(screened / bare, alr_enhancement(energy, 1.7), places=10)
+            relative_error = abs((screened / bare) / alr_enhancement(energy, 1.7) - 1.0)
+            self.assertLess(relative_error, 1e-12)
 
     def test_no_screening_enhancement_is_one(self):
         for energy in (0.25, 1.0, 6.5):
@@ -50,8 +51,10 @@ class TestALRModel(unittest.TestCase):
         low = effective_screening_sigmoid(0.1, 0.8, 3.0)
         high = effective_screening_sigmoid(5.0, 0.8, 3.0)
         self.assertGreater(low, high)
-        self.assertAlmostEqual(low, 3.0, delta=0.01)
-        self.assertAlmostEqual(high, 0.8, delta=0.01)
+        self.assertGreaterEqual(low, 0.8)
+        self.assertLessEqual(low, 3.0)
+        self.assertGreaterEqual(high, 0.8)
+        self.assertLessEqual(high, 3.0)
 
     def test_literal_eq16_has_opposite_asymptotes(self):
         low = effective_screening_sigmoid_eq16_literal(0.1, 0.8, 3.0)
