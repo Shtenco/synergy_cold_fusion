@@ -1,6 +1,6 @@
 # V4.1 — parameter-space map and active-state scan
 
-<badge>Source recovered</badge>
+**ORIGINAL SOURCE RECOVERED**
 
 The original V4.1 scan implementation is preserved as `lenr_parameter_map_v4_1.py`. It uses a fixed random seed (`20260808`) and evaluates 300,000 parameter combinations. The script models loading, defect state, detuning/resonance response, an effective screening energy, active-volume fraction, and active-time fraction.
 
@@ -10,7 +10,7 @@ The original V4.1 scan implementation is preserved as `lenr_parameter_map_v4_1.p
 
 The original script can regenerate a sampled 60,000-row scan table and up to 20,000 candidate rows. The full original 300,000-row raw scan was not present in the repository snapshot.
 
-## What V4.1 actually computes
+## What V4.1 computes
 
 - a phenomenological state gate G from loading, defect state, and resonance response;
 - Ue as a floor-to-maximum interpolation driven by G;
