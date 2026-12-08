@@ -1,0 +1,52 @@
+{
+  "framework": "SYNERGY COLD FUSION V6.2 ALR reference calculation",
+  "source": {
+    "citation": "Karahadian et al., Nature Communications 17, 8845 (2026)",
+    "doi": "10.1038/s41467-026-74421-1",
+    "method_equation": "Eq. 12",
+    "energy_frame": "center_of_mass",
+    "energy_keV": 0.25
+  },
+  "gamow_energy_DD_keV": 985.771609,
+  "data_type": "model calculations from published homogeneous-fit Ue values; not raw experimental yield points",
+  "reference_parameters": [
+    {
+      "material": "Pd",
+      "Ue_keV": 0.8,
+      "Ue_uncertainty_keV": 0.2,
+      "enhancement_central": 44929834117830.81,
+      "enhancement_Ue_minus_sigma": 1642571904018.509,
+      "enhancement_Ue_plus_sigma": 531620246473051.06
+    },
+    {
+      "material": "PdD",
+      "Ue_keV": 1.7,
+      "Ue_uncertainty_keV": 0.2,
+      "enhancement_central": 114927677362276050,
+      "enhancement_Ue_minus_sigma": 34756528067326124,
+      "enhancement_Ue_plus_sigma": 319502860588172900
+    },
+    {
+      "material": "Ti",
+      "Ue_keV": 0.3,
+      "Ue_uncertainty_keV": 0.2,
+      "enhancement_central": 517264628.9219399,
+      "enhancement_Ue_minus_sigma": 14117.177683083117,
+      "enhancement_Ue_plus_sigma": 193890819629.6826
+    },
+    {
+      "material": "TiD",
+      "Ue_keV": 0.9,
+      "Ue_uncertainty_keV": 0.2,
+      "enhancement_central": 167686685010036.2,
+      "enhancement_Ue_minus_sigma": 9804446725729.75,
+      "enhancement_Ue_plus_sigma": 1476669169534916
+    }
+  ],
+  "limitations": [
+    "Eq. 12 is evaluated using the paper's fitted Ue parameters and their ±0.2 keV interval.",
+    "These are not independent refits to the raw dataset.",
+    "The paper reports a low-energy yield plateau below approximately 2 keV that a constant homogeneous Ue model does not capture.",
+    "No inference about autonomous LENR, excess heat, or net energy gain."
+  ]
+}
