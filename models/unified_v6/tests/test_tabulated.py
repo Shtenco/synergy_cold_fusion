@@ -22,6 +22,10 @@ class TestTabulatedInputs(unittest.TestCase):
         with self.assertRaises(ValueError):
             TabulatedCurve(((0.0, 1.0), (0.5, 1.1), (0.4, 1.2)), "bad")
 
+    def test_rejects_negative_energy(self):
+        with self.assertRaises(ValueError):
+            TabulatedCurve(((-0.1, 1.0), (1.0, 1.0)), "bad")
+
     def test_constant_tables_match_v5_baseline(self):
         beam_energy = 1.0
         stopping_value = 1e-15
@@ -60,6 +64,16 @@ class TestTabulatedInputs(unittest.TestCase):
             yield_per_incident_ion_tabulated(
                 1.0, target, s_curve, ScreeningMixture(), steps=1000
             )
+
+    def test_zero_active_fraction_does_not_require_screened_extension(self):
+        beam_energy = 1.0
+        stopping = constant_curve(1e-15, beam_energy, "stopping")
+        s_curve = constant_curve(113.57, beam_energy, "S-factor")
+        result = yield_per_incident_ion_tabulated(
+            beam_energy, TabulatedTarget(0.9, stopping), s_curve,
+            ScreeningMixture(0.9, 0.0), steps=1000
+        )
+        self.assertGreater(result, 0.0)
 
     def test_s_factor_must_cover_screened_energy_range(self):
         stopping = constant_curve(1e-15, 1.0, "stopping")
