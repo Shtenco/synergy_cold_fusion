@@ -1,11 +1,12 @@
 {
   "project": "SYNERGY COLD FUSION",
   "recovery_date": "2026-12-08",
+  "source_repository": "Shtenco/synergy_cold_nuclear",
   "versions": {
     "V1": {"status": "historical_reconstruction", "source_recovered": false},
     "V2": {"status": "historical_reconstruction", "source_recovered": false},
-    "V3": {"status": "partial_reconstruction_from_recorded_outputs", "source_recovered": false},
-    "V4.1": {"status": "partial_reconstruction_from_scan_summary", "source_recovered": false},
+    "V3": {"status": "original_source_recovered", "source_recovered": true, "artifacts": ["lenr_two_branch_model_v3_fixed.py", "dd_solid_state_fusion_model.py"]},
+    "V4.1": {"status": "original_scan_source_recovered_raw_full_scan_missing", "source_recovered": true, "seed": 20260808, "scan_points": 300000, "reported_candidates": 8961},
     "V5": {"status": "source_recovered_from_supplied_archive", "source_recovered": true, "tests_recorded_pass": 11}
   },
   "scientific_status": "exploratory models; no demonstrated autonomous cold fusion or net energy gain claimed"
