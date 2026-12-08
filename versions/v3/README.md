@@ -1,6 +1,6 @@
 # V3 — two-branch solid-state D–D model
 
-<badge>Source recovered</badge>
+**ORIGINAL SOURCE RECOVERED**
 
 The original archived V3 implementation is preserved in this directory as `lenr_two_branch_model_v3_fixed.py`. The companion `dd_solid_state_fusion_model.py` contains the Bosch–Hale/Gamow calibration, screening sensitivity calculations, room-temperature extrapolation stress test, and phonon-energy calculations.
 
@@ -29,11 +29,7 @@ The archived master run reports the pulsed Branch B peak:
 
 The equal-energy continuous-drive control produced a negligible peak in this particular phenomenological model. This result demonstrates the behavior of the chosen equations and gates; it does not demonstrate a physical pulse advantage.
 
-Raw source artifacts:
-- `lenr_two_branch_model_v3_fixed.py`
-- `dd_solid_state_fusion_model.py`
-- `branch_A_reference.csv`
-- `branch_B_summary.csv`
+Raw source artifacts: `lenr_two_branch_model_v3_fixed.py`, `dd_solid_state_fusion_model.py`, `branch_A_reference.csv`, and `branch_B_summary.csv`.
 
 ## Validation boundary
 
