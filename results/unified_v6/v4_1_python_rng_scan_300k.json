@@ -1,0 +1,17 @@
+{
+  "engine": "V4.1_prior_scan_reimplementation",
+  "points": 300000,
+  "seed": 20260808,
+  "candidate_count_1mW_to_10W_cm3": 8723,
+  "candidate_fraction": 0.029076666666666667,
+  "means": {
+    "x_D": 0.7725814875403341,
+    "defect": 0.40953753509553353,
+    "Ue_max_keV": 1.2003594014716,
+    "gate_G": 0.234778971776051,
+    "power_W_cm3": 1378.3249533622393
+  },
+  "min_power_W_cm3": 2.8823127414237935e-89,
+  "max_power_W_cm3": 35894171.625105664,
+  "rng_note": "Python random.Random; not exact reproduction of archived NumPy Generator scan."
+}

@@ -1,50 +1,54 @@
-# V1–V5 recovery and provenance ledger
+# Реестр восстановления V1–V6 и происхождения данных
 
-Recovery sources: the original private repository `Shtenco/synergy_cold_nuclear`, its main-branch tree and archived V3/V4.1 source files, the local V5 archive supplied on 2026-12-05, and available project records. Exact originals and reconstructed notes are separated below.
+Источники: история проектных обсуждений; исходный частный репозиторий `Shtenco/synergy_cold_nuclear`; локальный архив V5, предоставленный 05.12.2026; восстановленные исходники и контрольные результаты в этом репозитории.
 
-## Evidence classes
+## Классы достоверности
 
-- **Recovered source:** original code/document bytes copied from the source repository or supplied archive.
-- **Reconstructed record:** archival description based on recorded facts where original source is missing.
-- **Conditional result:** model output depending on assumptions not independently validated.
-- **Experimental evidence:** external measurement, not interchangeable with a simulation output.
+- **Исходник восстановлен:** байты исходного файла скопированы из исходного репозитория или пользовательского архива.
+- **Историческая реконструкция:** концепция и параметры восстановлены из записей, но оригинальный код/расчётные журналы не найдены.
+- **Условный результат:** вывод модели зависит от феноменологических предположений.
+- **Экспериментальные данные:** измерения; не тождественны симуляциям.
 
-## V1 — early material concept
+## V1 — Ni–H/Li, 11.09.2025
 
-Project chronology records an early Ni–H/Li reactor concept in September 2025. No original V1 source tree, equations file, executable model, or parameter table was found in the source repository or accessible files. The folder is a historical reconstruction only.
+Историческая запись пользователя фиксирует сценарий: 1 кг Ni, 0,001 кг H₂, 0,1 кг Li, температура активации 873,15 K (600 °C), отношение H/Ni до 0,85, заявленная цель COP до 10, стартовая мощность 50 кВт и горизонт симуляции 100 часов. В обсуждении упоминались гипотезы Ni→Cu и образования He; это исторические гипотезы, не подтверждённые реакции или измерения.
 
-## V2 — sonoluminescence and bubble dynamics
+Оригинальные файлы, уравнения, кинетические коэффициенты, тепловые журналы и экспериментальные данные V1 не обнаружены. Поздний масштабированный сценарий 50 кг Ni / 0,05 кг H₂ / 5 кг Li / 500 кВт / 10 суток был предложен в ответе ассистента и не подменяет исходные пользовательские параметры. Подробная реконструкция: `versions/v1/RECONSTRUCTION.md`.
 
-Project chronology records a September 2025 investigation of sonoluminescence and Rayleigh–Plesset bubble dynamics. Bubble collapse and metal-hydride physics are distinct systems. No original V2 simulation package was found. The folder is a historical reconstruction only.
+## V2 — сонолюминесценция и кавитация, сентябрь 2025
 
-## V3 — two-branch solid-state D–D model
+История проекта фиксирует направление сонолюминесценции, схлопывания пузырьков и динамики Рэлея–Плессета. Сохранена стандартная форма уравнения, но оригинальные параметры, скрипты и графики отсутствуют. Это отдельная физическая система, не модель реакции D–D в металле. Подробности: `versions/v2/RECONSTRUCTION.md`.
 
-**Original source recovered:** `versions/v3/lenr_two_branch_model_v3_fixed.py` and `versions/v3/dd_solid_state_fusion_model.py`, copied from `Shtenco/synergy_cold_nuclear/legacy/2026-08-08/`.
+В июне 2026 обсуждалась отдельная спектрально-графовая гипотеза решётки и позднее репозиторий `Shtenco/cold_fusion_graph_theory`. Эти более поздние идеи не приписываются исходным V1/V2.
 
-The model includes Branch A active-fraction scaling and Branch B time-dependent loading/defect/drive gates. The archived Branch B pulsed run records 0.234036 W/cm³ peak power, Ue=1.47704 keV, eta=2.59947e-11, x_D=0.975815, and d=0.385739. The equal-energy continuous control is near zero in this particular phenomenological model.
+## V3 — двухветочная модель D–D
 
-The activation gates and screening law are assumptions, not independently validated microscopic physics. The result is a model output, not an experimental measurement. Branch A/B outputs are preserved in CSV files.
+**Исходник восстановлен:** `versions/v3/lenr_two_branch_model_v3_fixed.py`, `versions/v3/dd_solid_state_fusion_model.py`, CSV Branch A/B. Байтовое равенство критических файлов исходному частному репозиторию было проверено ранее.
 
-## V4.1 — parameter-space exploration
+V6 портирует обе ветви V3. Branch A воспроизводит контрольную строку eta=1e-12, Ue=1.7 keV: 0.0519996 W/cm³. Branch B воспроизводит архивный импульсный максимум: 79,59 с; 0,234036051 W/cm³; Ue=1,4770366 keV; eta=2,5994669e-11; D-loading=0,975815; defect=0,385739; интегральная энергия 208510,515 J/m³. В V3 сохранена историческая энергетическая константа 3,65 MeV для rate bookkeeping.
 
-**Original scan source recovered:** `versions/v4/lenr_parameter_map_v4_1.py`, copied from `Shtenco/synergy_cold_nuclear/legacy/2026-08-08/`.
+Импульсные ворота и нормировка полной решётки феноменологические и независимо не подтверждены. Совпадение переноса с архивом — проверка программной репродукции, не доказательство физического эффекта.
 
-The script uses a fixed seed (20260808) and a 300,000-point scan. The archived run log reports 8,961 candidates in the model-defined 1 mW–10 W/cm³ window. The historical summary records medians x_D=0.904, d=0.564, Ue=1.109 keV, eta_eff=4.66e-10, and power near 0.040 W/cm³. The original raw full scan was not in the repository snapshot; the script writes a sampled 60,000-row table and up to 20,000 candidates.
+## V4.1 — параметрический скан
 
-The scan is conditional on its phenomenological equations, priors, and filters. Candidate count is not evidence or a probability that LENR exists.
+**Исходник восстановлен:** `versions/v4/lenr_parameter_map_v4_1.py` и `versions/v4/RUN_FULL_300K.log`. Архивный NumPy-запуск: seed 20260808, 300 000 точек, 8 961 кандидат в модельном диапазоне 1 mW–10 W/cm³. Полный исходный массив 300 000 строк отсутствует.
 
-## V5 — beam-driven thick-target baseline
+V6 содержит отдельную реализацию сканера на Python `random.Random`, seed 20260808. Она даёт 8 723 кандидата из 300 000. Это не точная репродукция NumPy Generator и не замена историческому результату. Сравнительный JSON сохранён в `results/unified_v6/v4_1_python_rng_scan_300k.json`.
 
-The V5 source package was recovered from `LENR_V5_research_increment.zip`. Its Python module, tests, model-scope document, CI workflow, and conditional scan outputs are preserved under `models/v5/`. The 11 included unit tests pass locally; the repository-level GitHub Actions workflow also completed successfully.
+Скан — исследование заданного феноменологического пространства, не вероятность существования LENR.
 
-V5 calculates integrated D–D reaction probability for an incident deuteron slowing down in a thick target. It uses constant stopping power, a constant low-energy S-factor extrapolation, a phenomenological E -> E + Ue substitution, and a user-specified active fraction. These are explicit limitations, not validated microscopic physics.
+## V5 — пучковая толстомишенная модель
 
-## Known historical constants
+Исходный пакет восстановлен из пользовательского `LENR_V5_research_increment.zip`: модуль, 11 тестов, документация и условные baseline outputs сохранены в `models/v5/`. V5 интегрирует D–D yield вдоль торможения пучкового дейтрона. В baseline используются постоянный stopping, постоянный низкоэнергетический S-factor, феноменологическое E→E+Ue и заданная пользователем активная доля.
 
-The 2026-08-29 re-audit record preserves S0_keV_b = 113.57240934059563; V_DD_contact_MeV = 0.4762085912587868; V_DT_contact_MeV = 0.44407649449079944; kT_300K_eV = 0.025851999786435535; gamow_peak_300K_eV = 5.481526701688418; log10_sv_bare_300K_m3_s = -292.7394965119442; approximate reactions per total fusion watt = 1.709557532823e12 s^-1 W^-1; approximate neutrons per total fusion watt = 8.547887664116e11 s^-1 W^-1 under 50/50 D–D branching.
+V5 не является тепловой моделью <sigma v>, моделью автономного beam-off режима или доказательством чистого энергетического выигрыша.
 
-Full-lattice screened room-temperature power estimates are explicitly conditional and unvalidated extrapolations.
+## V6 — единый сравнительный слой
 
-## Remaining recovery gap
+Новая реализация в `models/unified_v6/` оставляет V3, V4.1 и V5 разными движками. Общий слой унифицирует константы и ядерную бухгалтерию, запускает эталонные сценарии и явно маркирует несовместимые нормировки. V3/V4 объёмную мощность нельзя напрямую сравнивать с V5 yield на один падающий ион.
 
-V1 and V2 original source packages were not found. Their current folders are historical reconstructions, not original code. To recover them exactly, their original archives, notebooks, or historical repository references are still required.
+Локально пройдены 9 тестов. GitHub Actions прошёл на Python 3.11 и 3.12 для V6 и сохранил успешную проверку V5. Эталонный прогон: `results/unified_v6/reference_suite.json`.
+
+## Научная граница
+
+Ни один вычислительный результат в этом репозитории не доказывает автономный холодный синтез, избыточное тепло или net-energy gain. Для этого необходимы независимая репликация, измеримые продукты стандартных D–D каналов, модель детектора, фоновые контроли, неопределённости и полный энергетический баланс.

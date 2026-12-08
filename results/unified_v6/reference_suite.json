@@ -1,0 +1,70 @@
+{
+  "framework": "SYNERGY COLD FUSION Unified Comparative Model V6",
+  "reference_case": {
+    "beam_energy_keV": 1,
+    "incident_ions_s": 1000000000000,
+    "steps": 20000
+  },
+  "V3_pulsed": {
+    "peak_time_s": 79.59,
+    "peak_power_W_cm3": 0.23403605105786518,
+    "peak_Ue_keV": 1.4770365574265887,
+    "peak_eta": 2.5994668696286026e-11,
+    "integrated_energy_J_m3": 208510.51490573183,
+    "peak_standard_DD_neutron_rate_m3_s": 200101114579264130
+  },
+  "V3_equal_energy_control": {
+    "peak_time_s": 80,
+    "peak_power_W_cm3": 1.6801939710278627e-60,
+    "integrated_energy_J_m3": 5.474409532680347e-53
+  },
+  "V4_reference_point": {
+    "x_D": 0.9,
+    "defect": 0.4,
+    "detune": 0.02,
+    "Ue_max_keV": 1.2,
+    "f_volume": 0.000001,
+    "f_time": 0.0001,
+    "gate_G": 0.9040875949793545,
+    "Ue_effective_keV": 1.0877824861258447,
+    "power_W_cm3": 0.01138694971159215
+  },
+  "V5_bare_beam": {
+    "yield_per_incident_ion": 1.4617996684811166e-22,
+    "fusion_power_W_at_1e12_ions_s": 8.550748602582794e-23
+  },
+  "V5_screened_1pct_sites": {
+    "Ue_keV": 0.9,
+    "active_fraction": 0.01,
+    "yield_per_incident_ion": 1.1180777194045227e-20,
+    "fusion_power_W_at_1e12_ions_s": 6.540158479241984e-21
+  },
+  "comparability": "V3/V4 volumetric legacy phenomenology and V5 beam yield per incident ion are not directly comparable.",
+  "V3_branch_A_reference": [
+    {
+      "eta": 1e-14,
+      "Ue_keV": 1.7,
+      "power_W_m3": 519.9960000000019,
+      "power_W_cm3": 0.000519996000000002
+    },
+    {
+      "eta": 1e-12,
+      "Ue_keV": 1.7,
+      "power_W_m3": 51999.60000000019,
+      "power_W_cm3": 0.05199960000000019
+    },
+    {
+      "eta": 1e-11,
+      "Ue_keV": 1.7,
+      "power_W_m3": 519996.00000000186,
+      "power_W_cm3": 0.5199960000000019
+    },
+    {
+      "eta": 1e-10,
+      "Ue_keV": 1.7,
+      "power_W_m3": 5199960.00000002,
+      "power_W_cm3": 5.1999600000000195
+    }
+  ],
+  "architecture": "shared constants/bookkeeping + isolated V3 Branch A/B + V4.1 gate engine + V5 beam-target engine"
+}
