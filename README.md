@@ -4,7 +4,7 @@
 
 > Matter is not merely a passive container for atoms. It is a dynamic environment of electrons, lattice vibrations, defects, interfaces, isotope transport, and transient local states. Understanding how these coupled degrees of freedom influence nuclear reaction probabilities is a serious scientific problem — one that deserves bold hypotheses and uncompromising tests.
 
-**SYNERGY COLD FUSION** is being developed as an open computational laboratory for that problem. The long-term vision is to connect microscopic material state, measurable nuclear products, and macroscopic energy accounting in one reproducible framework.
+**SYNERGY COLD FUSION** is an open computational laboratory for that problem. The long-term vision is to connect microscopic material state, measurable nuclear products, and macroscopic energy accounting in one reproducible framework.
 
 This repository does **not** claim that autonomous cold fusion or net-energy gain has been demonstrated. It records the evolution of our hypotheses and models, distinguishes recovered source from historical reconstruction, and makes assumptions visible rather than hiding them behind impressive outputs.
 
@@ -29,11 +29,11 @@ The research question is precise: **can any independently measurable material st
 |---|---|---|
 | V1 | Early Ni–H/Li and hydrogen-loaded-material concept (2025) | Historical reconstruction; original source not located |
 | V2 | Sonoluminescence, Rayleigh–Plesset dynamics, transient local states | Historical reconstruction; original source not located |
-| V3 | Solid-state D–D active-site model and threshold function | Partial reconstruction from recorded outputs |
-| V4.1 | Parameter-space scan and heterogeneous active-site hypothesis | Partial reconstruction from scan summary |
-| V5 | Beam-driven D–D thick-target yield with two-population screening ansatz | Python source, tests, docs, and conditional outputs recovered |
+| V3 | Two-branch solid-state D–D active-site model | Original source recovered; conditional model outputs preserved |
+| V4.1 | 300,000-point parameter-space scan | Original scan code and run log recovered; full raw scan absent |
+| V5 | Beam-driven D–D thick-target yield | Python source, tests, docs, and conditional outputs recovered |
 
-V1–V4 are not represented as byte-for-byte originals. See `docs/RECOVERY_STATUS.md` and `versions/`.
+V1–V2 are not represented as byte-for-byte originals. See docs/RECOVERY_STATUS.md, versions/, and archive/source_repo/ for the preserved source snapshot.
 
 ## Scientific integrity rules
 
@@ -53,7 +53,7 @@ python -m unittest discover -s tests -v
 python -m lenr_v5.model
 ```
 
-V5 is a transparent beam-driven thick-target computational prototype, not a microscopic theory of solid-state screening and not a model of autonomous cold fusion. Its assumptions and validation gates are in `models/v5/docs/MODEL_SCOPE.md`.
+V5 is a transparent beam-driven thick-target computational prototype, not a microscopic theory of solid-state screening and not a model of autonomous cold fusion. Its assumptions and validation gates are in models/v5/docs/MODEL_SCOPE.md.
 
 ## Roadmap
 
