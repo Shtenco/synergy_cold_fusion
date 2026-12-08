@@ -1,19 +1,40 @@
-# V3 — solid-state D–D active-site model (partial reconstruction)
+# V3 — two-branch solid-state D–D model
 
-V3 represented the hypothesis that a heterogeneous deuterated solid contains a small population of transient active sites. A threshold function was used to represent activation. The prior audit records that this threshold was manually specified, so the model did not independently derive the impulse advantage.
+<badge>Source recovered</badge>
 
-## Preserved reported parameter set
+The original archived V3 implementation is preserved in this directory as `lenr_two_branch_model_v3_fixed.py`. The companion `dd_solid_state_fusion_model.py` contains the Bosch–Hale/Gamow calibration, screening sensitivity calculations, room-temperature extrapolation stress test, and phonon-energy calculations.
 
-| Parameter | Recorded value | Interpretation |
-|---|---:|---|
-| x_D | 0.976 | Deuterium loading parameter |
-| d | 0.386 | Defect parameter; exact normalization unavailable |
-| Ue | 1.477 keV | Effective screening parameter in the model |
-| eta | 2.60e-11 | Active-site fraction |
-| P_peak | 0.234 W/cm³ | Reported model output |
+## Architecture
 
-These are historical model outputs, not experimental measurements. The original definitions, threshold function, integration scheme, and uncertainty treatment were not recovered.
+- **Branch A:** scales the full-lattice screened power by an assumed active fraction.
+- **Branch B:** time-dependent state model with deuterium loading, defect state, drive-mode envelope, phenomenological screening energy, and active fraction.
+- **Control:** pulsed drive is compared with equal-energy continuous drive.
 
-## Critical audit note
+The Branch B activation gates are phenomenological. They are not a microscopic derivation of an active site and are not independently validated by experimental measurements.
 
-The active-site fraction and activation threshold were inputs/assumptions. They must not be described as experimentally measured defect fractions or as a derived physical mechanism. A future implementation must derive or fit the activation law against independent data and predict held-out observations.
+## Preserved run outputs
+
+The archived master run reports the pulsed Branch B peak:
+
+| Quantity | Recorded value |
+|---|---:|
+| Peak time | 79.59 s |
+| Peak power | 0.234036 W/cm³ |
+| Peak effective Ue | 1.47704 keV |
+| Peak eta | 2.59947e-11 |
+| Peak D loading | 0.975815 |
+| Peak defect state | 0.385739 |
+| Integrated energy | 208510.5 J/m³ |
+| Standard-D–D implied neutron rate | 2.00101e17 n/s/m³ |
+
+The equal-energy continuous-drive control produced a negligible peak in this particular phenomenological model. This result demonstrates the behavior of the chosen equations and gates; it does not demonstrate a physical pulse advantage.
+
+Raw source artifacts:
+- `lenr_two_branch_model_v3_fixed.py`
+- `dd_solid_state_fusion_model.py`
+- `branch_A_reference.csv`
+- `branch_B_summary.csv`
+
+## Validation boundary
+
+The active fraction, threshold gates, and effective screening energy are model assumptions. The power output must be confronted with neutron/proton/tritium/He-3 diagnostics, detector response, and independent calorimetry. It is not an experimental measurement or evidence of net energy gain.
