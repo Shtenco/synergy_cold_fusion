@@ -3,52 +3,12 @@
   "recovery_date": "2026-12-08",
   "source_repository": "Shtenco/synergy_cold_nuclear",
   "versions": {
-    "V1": {
-      "status": "historical_reconstruction",
-      "source_recovered": false,
-      "recorded_date": "2025-09-11",
-      "historical_parameters": {
-        "nickel_kg": 1.0,
-        "hydrogen_molecular_kg": 0.001,
-        "lithium_kg": 0.1,
-        "activation_temperature_K": 873.15,
-        "max_H_to_Ni_ratio": 0.85,
-        "claimed_target_COP": 10,
-        "initial_power_W": 50000,
-        "simulation_duration_h": 100
-      }
-    },
-    "V2": {
-      "status": "historical_reconstruction",
-      "source_recovered": false,
-      "recorded_period": "2025-09",
-      "topic": "sonoluminescence_and_Rayleigh_Plesset_bubble_dynamics"
-    },
-    "V3": {
-      "status": "original_source_recovered",
-      "source_recovered": true,
-      "artifacts": ["lenr_two_branch_model_v3_fixed.py", "dd_solid_state_fusion_model.py"]
-    },
-    "V4.1": {
-      "status": "original_scan_source_recovered_raw_full_scan_missing",
-      "source_recovered": true,
-      "seed": 20260808,
-      "scan_points": 300000,
-      "reported_candidates": 8961
-    },
-    "V5": {
-      "status": "source_recovered_from_supplied_archive",
-      "source_recovered": true,
-      "tests_recorded_pass": 11
-    },
-    "V6": {
-      "status": "new_unified_comparative_layer",
-      "source_recovered": false,
-      "legacy_versions_modified": false,
-      "local_tests_passed": 8,
-      "v4_python_rng_scan_points": 300000,
-      "v4_python_rng_candidates": 8723
-    }
+    "V1": {"status": "historical_reconstruction", "source_recovered": false, "recorded_date": "2025-09-11", "historical_parameters": {"nickel_kg": 1.0, "hydrogen_molecular_kg": 0.001, "lithium_kg": 0.1, "activation_temperature_K": 873.15, "max_H_to_Ni_ratio": 0.85, "claimed_target_COP": 10, "initial_power_W": 50000, "simulation_duration_h": 100}},
+    "V2": {"status": "historical_reconstruction", "source_recovered": false, "recorded_period": "2025-09", "topic": "sonoluminescence_and_Rayleigh_Plesset_bubble_dynamics"},
+    "V3": {"status": "original_source_recovered", "source_recovered": true, "artifacts": ["lenr_two_branch_model_v3_fixed.py", "dd_solid_state_fusion_model.py"]},
+    "V4.1": {"status": "original_scan_source_recovered_raw_full_scan_missing", "source_recovered": true, "seed": 20260808, "scan_points": 300000, "reported_candidates": 8961},
+    "V5": {"status": "source_recovered_from_supplied_archive", "source_recovered": true, "tests_recorded_pass": 11},
+    "V6": {"status": "new_unified_comparative_layer", "source_recovered": false, "legacy_versions_modified": false, "local_tests_passed": 9, "github_actions": "success_python_3_11_and_3_12", "v4_python_rng_scan_points": 300000, "v4_python_rng_candidates": 8723}
   },
   "scientific_status": "exploratory computational research; no demonstrated autonomous cold fusion or net energy gain claimed"
 }
