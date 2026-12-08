@@ -1,1 +1,35 @@
-index,section,metric,value,unit,note
+section,metric,value,unit,note
+barrier,D-D contact Coulomb barrier,0.4762085912587868,MeV,"R=r0(A1^(1/3)+A2^(1/3)), r0=1.2 fm"
+barrier,D-T contact Coulomb barrier,0.44407649449079944,MeV,same radius convention
+thermal,kT at 300 K,0.025851999786435535,eV,exact k_B
+thermal,log10 direct Gamow penetrability at E=kT,-2681.793862083936,,exp(-BG/sqrt(E_keV)); not Maxwellian average
+thermal,Gamow peak at 300 K,5.481526701688418,eV,saddle point for Maxwellian tunneling
+thermal,calibrated total D-D S0,113.57240934059563,keV*b,fit to UKAEA Bosch-Hale 0.2-1 keV
+thermal,log10 <sigma v> bare D-D at 300 K,-292.7394965119442,m^3/s,simplified Gamow model calibrated to BH
+thermal,"log10 reaction density, PdD D/Pd=0.7",-235.684849437771,m^-3 s^-1,bare Maxwellian
+thermal,"log10 power density, PdD D/Pd=0.7",-247.91773315873698,W/m^3,bare Maxwellian
+thermal,"log10 reaction density, PdD D/Pd=1.0",-235.3750455177995,m^-3 s^-1,bare Maxwellian
+thermal,"log10 power density, PdD D/Pd=1.0",-247.60792923876548,W/m^3,bare Maxwellian
+screening,"pointwise enhancement at Ecm=0.25 keV, Ue=0.8",92078759625628.83,x,cross-section ratio only; NOT Nature thick-target yield ratio
+screening,"pointwise enhancement at Ecm=0.25 keV, Ue=0.9",359647872114394.1,x,cross-section ratio only; NOT Nature thick-target yield ratio
+screening,"pointwise enhancement at Ecm=0.25 keV, Ue=1.7",3.2097553487193043e+17,x,cross-section ratio only; NOT Nature thick-target yield ratio
+screening,"pointwise enhancement at Ecm=0.25 keV, Ue=1.9",9.369663121727584e+17,x,cross-section ratio only; NOT Nature thick-target yield ratio
+screening,"pointwise enhancement at Ecm=0.25 keV, Ue=2.2",3.627924837874228e+18,x,cross-section ratio only; NOT Nature thick-target yield ratio
+screening,"pointwise enhancement at Ecm=0.25 keV, Ue=3.0",5.098575424745872e+19,x,cross-section ratio only; NOT Nature thick-target yield ratio
+phonon,1 THz quantum,4.135667696923859,meV,E=hf
+phonon,5 THz quantum,20.678338484619292,meV,E=hf
+phonon,10 THz quantum,41.356676969238585,meV,E=hf
+phonon,30 THz quantum,124.07003090771578,meV,E=hf
+products,D-D average released energy (50/50 approximation),3.65095,MeV/reaction,3.2689 and 4.0330 MeV branches
+products,fusion reactions per total fusion watt,1709557532823.1729,s^-1 W^-1,assuming all nuclear Q counted
+products,neutrons per total fusion watt,854778766411.5864,s^-1 W^-1,approx 50% n+He3 branch
+products,max standard-D-D total fusion power for neutron limit 1e+03,1.16989335638046e-09,W,"per same sampled volume/geometry, idealized 50/50 branching"
+products,max standard-D-D total fusion power for neutron limit 1e+06,1.16989335638046e-06,W,"per same sampled volume/geometry, idealized 50/50 branching"
+products,max standard-D-D total fusion power for neutron limit 1e+09,0.0011698933563804598,W,"per same sampled volume/geometry, idealized 50/50 branching"
+products,max standard-D-D total fusion power for neutron limit 1e+12,1.1698933563804599,W,"per same sampled volume/geometry, idealized 50/50 branching"
+conditional,naive full-lattice screened power Ue=0.9 keV,6324118513762.197,W/m^3,deliberate 300 K extrapolation; not validated
+conditional,naive full-lattice screened power Ue=1.7 keV,5.199959965335173e+16,W/m^3,deliberate 300 K extrapolation; not validated
+conditional,eta needed for 0.001 W/cm^3 if Ue=1.7 full-lattice stress test held,1.9230917289101536e-14,,conditional active fraction only
+conditional,eta needed for 1 W/cm^3 if Ue=1.7 full-lattice stress test held,1.9230917289101537e-11,,conditional active fraction only
+conditional,eta needed for 10 W/cm^3 if Ue=1.7 full-lattice stress test held,1.9230917289101537e-10,,conditional active fraction only
+conditional,eta needed for 1000 W/cm^3 if Ue=1.7 full-lattice stress test held,1.9230917289101535e-08,,conditional active fraction only
