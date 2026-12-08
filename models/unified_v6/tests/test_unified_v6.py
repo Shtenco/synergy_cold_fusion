@@ -56,6 +56,10 @@ class TestUnifiedV6(unittest.TestCase):
         result = run_reference_suite(1, 1e10, 1000)
         self.assertIn("Not directly comparable", result["comparability"])
         self.assertEqual(result["V5_bare_beam"]["engine"], "V5_beam_thick_target")
+        self.assertAlmostEqual(
+            result["ALR_2026_published_Ue_reference_at_0_25keV"]["PdD"]["enhancement_central"],
+            1.1492767736e17, delta=1e7
+        )
 
 
 if __name__ == "__main__":
