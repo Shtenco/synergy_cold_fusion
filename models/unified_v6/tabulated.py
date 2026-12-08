@@ -27,6 +27,8 @@ class TabulatedCurve:
         for energy, value in self.points:
             if not math.isfinite(energy) or not math.isfinite(value):
                 raise ValueError(f"{self.name}: points must be finite")
+            if energy < 0:
+                raise ValueError(f"{self.name}: energies must be non-negative")
             if energy <= previous:
                 raise ValueError(f"{self.name}: energies must be strictly increasing")
             if value < 0:
@@ -75,8 +77,8 @@ class TabulatedTarget:
     def validate(self, beam_energy_keV: float) -> None:
         if not math.isfinite(self.d_per_host) or self.d_per_host < 0:
             raise ValueError("D/host must be finite and non-negative")
-        if self.stopping.minimum_energy_keV > 0 or self.stopping.maximum_energy_keV < beam_energy_keV:
-            raise ValueError("stopping curve must cover the complete projectile range [0, E0]")
+        if self.stopping.minimum_energy_keV != 0 or self.stopping.maximum_energy_keV < beam_energy_keV:
+            raise ValueError("stopping curve must start at 0 and cover the complete projectile range [0, E0]")
         if any(value <= 0 for _, value in self.stopping.points):
             raise ValueError("stopping values must be strictly positive")
 
@@ -107,9 +109,9 @@ def yield_per_incident_ion_tabulated(
         raise ValueError("beam energy must be finite and positive")
     target.validate(beam_energy_keV)
     screening.validate()
-    if s_factor.minimum_energy_keV > 0:
-        raise ValueError("S-factor curve must include zero energy for the bare component")
-    required_s_max = beam_energy_keV + screening.ue_keV
+    if s_factor.minimum_energy_keV != 0:
+        raise ValueError("S-factor curve must start at zero energy")
+    required_s_max = beam_energy_keV + (screening.ue_keV if screening.active_fraction > 0 else 0.0)
     if s_factor.maximum_energy_keV < required_s_max:
         raise ValueError("S-factor curve must cover [0, E0 + Ue]")
     if not isinstance(steps, int) or steps < 100:
