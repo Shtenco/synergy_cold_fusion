@@ -33,7 +33,7 @@ The research question is precise: **can any independently measurable material st
 | V4.1 | 300,000-point parameter-space scan | Original scan code and run log recovered; full raw scan absent |
 | V5 | Beam-driven D–D thick-target yield | Python source, tests, docs, and conditional outputs recovered |
 
-V1–V2 are not represented as byte-for-byte originals. See docs/RECOVERY_STATUS.md, versions/, and archive/source_repo/ for the preserved source snapshot.
+V1–V2 are not represented as byte-for-byte originals. See docs/RECOVERY_STATUS.md, versions/, and archive/source_repo/ for the preserved source artifacts copied from the original private research repository.
 
 ## Scientific integrity rules
 
