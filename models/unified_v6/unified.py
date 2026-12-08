@@ -1,6 +1,7 @@
 """Comparative orchestration across non-equivalent V3, V4.1 and V5 engines."""
 from .beam import BeamTarget, ScreeningMixture, evaluate_beam
 from .state_models import evaluate_v3_branch_a, simulate_v3, evaluate_v4_point
+from .alr import alr_enhancement
 
 
 def run_reference_suite(beam_energy_keV=1.0, incident_ions_s=1e12, steps=4000):
@@ -13,6 +14,18 @@ def run_reference_suite(beam_energy_keV=1.0, incident_ions_s=1e12, steps=4000):
                             ScreeningMixture(0.0, 0.0), steps)
     v5_screened = evaluate_beam(beam_energy_keV, incident_ions_s, BeamTarget(),
                                 ScreeningMixture(0.9, 0.01), steps)
+    alr_reference_u = {"Pd": 0.8, "PdD": 1.7, "Ti": 0.3, "TiD": 0.9}
+    alr_reference = {
+        material: {
+            "Ue_keV": ue,
+            "Ue_uncertainty_keV": 0.2,
+            "E_cm_keV": 0.25,
+            "enhancement_central": alr_enhancement(0.25, ue),
+            "enhancement_low_Ue": alr_enhancement(0.25, ue - 0.2),
+            "enhancement_high_Ue": alr_enhancement(0.25, ue + 0.2),
+        }
+        for material, ue in alr_reference_u.items()
+    }
     strip = lambda item: {k: v for k, v in item.items() if k not in ("series", "series_columns")}
     return {
         "framework": "SYNERGY COLD FUSION Unified Comparative Model V6",
@@ -24,6 +37,7 @@ def run_reference_suite(beam_energy_keV=1.0, incident_ions_s=1e12, steps=4000):
         "V4_reference_point": v4,
         "V5_bare_beam": v5_bare,
         "V5_screened_1pct_sites": v5_screened,
+        "ALR_2026_published_Ue_reference_at_0_25keV": alr_reference,
         "validation_gates": [
             "measured S(E) stopping curves for Pd/PdD and Ti/TiD",
             "fit and predict held-out beam energies/materials",
