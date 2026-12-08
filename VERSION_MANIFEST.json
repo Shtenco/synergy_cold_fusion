@@ -1,0 +1,12 @@
+{
+  "project": "SYNERGY COLD FUSION",
+  "recovery_date": "2026-12-08",
+  "versions": {
+    "V1": {"status": "historical_reconstruction", "source_recovered": false},
+    "V2": {"status": "historical_reconstruction", "source_recovered": false},
+    "V3": {"status": "partial_reconstruction_from_recorded_outputs", "source_recovered": false},
+    "V4.1": {"status": "partial_reconstruction_from_scan_summary", "source_recovered": false},
+    "V5": {"status": "source_recovered_from_supplied_archive", "source_recovered": true, "tests_recorded_pass": 11}
+  },
+  "scientific_status": "exploratory models; no demonstrated autonomous cold fusion or net energy gain claimed"
+}
